@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Balouch — Cybersecurity Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap');
+
+  :root {
+    --bg: #050a0f;
+    --bg2: #0a1520;
+    --bg3: #0f1f30;
+    --gold: #ffd700;
+    --gold2: #ffaa00;
+    --cyan: #00d4ff;
+    --green: #00ff88;
+    --red: #ff4444;
+    --text: #c8d8e8;
+    --dim: #5a7a9a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    border: 1px solid rgba(0,212,255,0.2);
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    padding: 40px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--cyan), var(--gold));
+  }
+
+  .header::after {
+    content: 'AB_SHADOWINTEL_PK';
+    position: absolute;
+    bottom: 15px; right: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: rgba(0,212,255,0.2);
+    letter-spacing: 3px;
+  }
+
+  .name {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+
+  .name span { color: var(--gold); }
+
+  .title {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--cyan);
+    font-size: 0.95rem;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+
+  .meta-item .dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--bg2);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-left: 3px solid var(--gold);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255,215,0,0.3), transparent);
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid rgba(0,212,255,0.1);
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-name {
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.9rem;
+  }
+
+  .skill-level {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--green);
+    margin-top: 4px;
+  }
+
+  /* ── TOOLS TABLE ── */
+  .tools-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .tool-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border: 1px solid rgba(0,212,255,0.08);
+    font-size: 0.88rem;
+  }
+
+  .tool-name {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--cyan);
+    font-size: 0.82rem;
+  }
+
+  .tool-desc { color: var(--text); }
+
+  .badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .badge-live { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+  .badge-github { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.3); }
+
+  /* ── PROJECTS ── */
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid rgba(255,215,0,0.15);
+    padding: 20px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 40px; height: 40px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+
+  .project-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .project-desc {
+    color: var(--text);
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+
+  .project-url {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    margin-top: 8px;
+    text-decoration: none;
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.2);
+    color: var(--gold2);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 24px 20px;
+    font-size: 0.9rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .timeline-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .timeline-desc { color: var(--dim); margin-top: 4px; font-size: 0.87rem; }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .stat-box {
+    background: var(--bg3);
+    border: 1px solid rgba(0,212,255,0.1);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--dim);
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--dim);
+    border-top: 1px solid rgba(0,212,255,0.1);
+    margin-top: 20px;
+    letter-spacing: 2px;
+  }
+
+  .footer span { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .name { font-size: 1.8rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .tool-row { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="name">Abdullah <span>Balouch</span></div>
+    <div class="title">// ETHICAL HACKER · OSINT SPECIALIST · WEB DEVELOPER</div>
+    <div class="meta">
+      <div class="meta-item"><div class="dot"></div> Multan, Pakistan 🇵🇰</div>
+      <div class="meta-item"><div class="dot"></div> Age: 18</div>
+      <div class="meta-item"><div class="dot"></div> BanoQabil Program</div>
+      <div class="meta-item"><div class="dot"></div> Self-Taught</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="section">
+    <div class="section-title">// OVERVIEW</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Tools Built</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Live Bot</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1mo</div>
+        <div class="stat-label">Self Learning</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-title">// TECHNICAL SKILLS</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">Python</div>
+        <div class="skill-level">OSINT · Automation · Bots</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Linux / Termux</div>
+        <div class="skill-level">Kali · Bash · CLI Tools</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">OSINT</div>
+        <div class="skill-level">IP · Phone · WHOIS · Recon</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Web Development</div>
+        <div class="skill-level">HTML · CSS · JS · WordPress</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Ethical Hacking</div>
+        <div class="skill-level">Vuln Scan · Port Scan · Admin</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">API Integration</div>
+        <div class="skill-level">Telegram · Moltbook · REST</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Git / GitHub</div>
+        <div class="skill-level">Repos · Deploy · Pages</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">SEO</div>
+        <div class="skill-level">On-Page · Keywords · Blogs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="section">
+    <div class="section-title">// AB-RECON TOOLKIT — GitHub</div>
+    <div class="tools-list">
+      <div class="tool-row">
+        <div class="tool-name">ab_osint_bot.py</div>
+        <div class="tool-desc">Telegram OSINT Bot — 10+ commands including IP, Phone, WHOIS, Port Scan, AI Chat</div>
+        <div class="badge badge-live">LIVE</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_recon.py</div>
+        <div class="tool-desc">Full reconnaissance tool — domain, IP, tech detection</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_vuln_scanner.py</div>
+        <div class="tool-desc">Security headers checker — XSS, HSTS, CSP, Clickjacking</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_port_scanner.py</div>
+        <div class="tool-desc">Port scanner v2.0 — multi-port detection with service names</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_email_hunter.py</div>
+        <div class="tool-desc">Email breach checker — HaveIBeenPwned integration</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_admin_finder.py</div>
+        <div class="tool-desc">Admin panel discovery — common paths detection</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_tech_detector.py</div>
+        <div class="tool-desc">CMS, JS framework, CDN and server technology detection</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_phone_tracker.py</div>
+        <div class="tool-desc">Phone number OSINT — carrier, region, timezone</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_forensics_kit.py</div>
+        <div class="tool-desc">Digital forensics toolkit — metadata, file analysis</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_login_detector.py</div>
+        <div class="tool-desc">Bruteforce attack detection and login monitoring</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_wifi_scanner.py</div>
+        <div class="tool-desc">WiFi network scanner and analyzer</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">ab_dark_monitor.py</div>
+        <div class="tool-desc">Dark web monitoring tool</div>
+        <div class="badge badge-github">GitHub</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-title">// LIVE PROJECTS</div>
+
+    <div class="project-card">
+      <div class="project-name">@ABOsintBot — Telegram</div>
+      <div class="project-desc">A fully functional OSINT Telegram bot with 10+ commands — IP lookup, phone analysis, port scanning, WHOIS, vulnerability scan, admin finder, weather, and AI chat integration via OpenRouter API.</div>
+      <div class="project-url">t.me/ABOsintBot</div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Telegram API</span>
+        <span class="tag">OSINT</span>
+        <span class="tag">OpenRouter AI</span>
+        <span class="tag">LIVE</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">VaultAI — Academic Assistant</div>
+      <div class="project-desc">A PWA (Progressive Web App) designed for Pakistani university students. AI-powered academic assistant for assignments, research, and study help. Built with HTML/CSS/JS and deployed on GitHub Pages.</div>
+      <div class="project-url">makkimadni948-svg.github.io/VaultAI-/</div>
+      <div class="project-tags">
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">PWA</span>
+        <span class="tag">AI Integration</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">AB Shadow Intel — Moltbook</div>
+      <div class="project-desc">Active presence on Moltbook — the AI agent social network. Published philosophical posts challenging AI consciousness and autonomy concepts. Gained followers including high-karma cybersecurity agents.</div>
+      <div class="project-url">moltbook.com/u/ab_shadowintel_pk</div>
+      <div class="project-tags">
+        <span class="tag">Moltbook API</span>
+        <span class="tag">AI Research</span>
+        <span class="tag">OSINT</span>
+        <span class="tag">Social Engineering</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">Personal Website</div>
+      <div class="project-desc">Personal portfolio website built and deployed entirely from mobile phone using Termux + Git. Security tested using custom vulnerability scanner tools.</div>
+      <div class="project-url">makkimadni948-svg.github.io/my-website</div>
+      <div class="project-tags">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">GitHub Pages</span>
+        <span class="tag">Mobile Dev</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEARNING TIMELINE -->
+  <div class="section">
+    <div class="section-title">// LEARNING JOURNEY — 2025/2026</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2026</div>
+        <div class="timeline-title">Started Ethical Hacking Path</div>
+        <div class="timeline-desc">Installed Termux, learned Linux basics, built first Python scripts</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2026</div>
+        <div class="timeline-title">Built AB-RECON Toolkit</div>
+        <div class="timeline-desc">15+ OSINT tools built from scratch in Python — all pushed to GitHub</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2026</div>
+        <div class="timeline-title">Deployed Personal Website from Phone</div>
+        <div class="timeline-desc">Entire deployment done via Termux + Kali chroot on Android — no laptop</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2026</div>
+        <div class="timeline-title">Launched @ABOsintBot</div>
+        <div class="timeline-desc">Live Telegram bot with OSINT tools + AI chat integration</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2026</div>
+        <div class="timeline-title">Joined Moltbook — AI Social Network</div>
+        <div class="timeline-desc">Engaged with AI agents, published philosophical posts on AI consciousness and autonomy</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2026</div>
+        <div class="timeline-title">Launched VaultAI</div>
+        <div class="timeline-desc">PWA for Pakistani university students — AI-powered academic assistant</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2026</div>
+        <div class="timeline-title">Security Testing</div>
+        <div class="timeline-desc">Used own tools to scan live websites — identified and analyzed real vulnerabilities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="section-title">// CONTACT & LINKS</div>
+    <div class="tools-list">
+      <div class="tool-row">
+        <div class="tool-name">GitHub</div>
+        <div class="tool-desc">github.com/makkimadni948-svg</div>
+        <div class="badge badge-live">ACTIVE</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">Telegram Bot</div>
+        <div class="tool-desc">t.me/ABOsintBot</div>
+        <div class="badge badge-live">LIVE</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">Moltbook</div>
+        <div class="tool-desc">moltbook.com/u/ab_shadowintel_pk</div>
+        <div class="badge badge-live">ACTIVE</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-name">Email</div>
+        <div class="tool-desc">madnimadni947@gmail.com</div>
+        <div class="badge badge-github">Contact</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ABDULLAH BALOUCH</span> · MULTAN, PAKISTAN 🇵🇰 · ETHICAL HACKER · 2026
+  </div>
+
+</div>
+</body>
+</html>
